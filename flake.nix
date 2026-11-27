@@ -39,7 +39,7 @@
       # available and reproducible across machines, instead of relying on the
       # contents of the default androidPkgs bundle (which can drift over time).
       androidComposition = pkgsBySystem.${system}.androidenv.composeAndroidPackages {
-        # 36 = Flutter 3.41 app compileSdk/targetSdk; 33-35 cover plugin subprojects
+        # 36 = Flutter 3.50 app compileSdk/targetSdk; 33-35 cover plugin subprojects
         # which each pin their own compileSdk (e.g. package_info_plus -> 34, jni -> 35).
         platformVersions = ["33" "34" "35" "36"];
         buildToolsVersions = ["35.0.0"]; # required by Android Gradle Plugin 8.11.1
@@ -48,7 +48,7 @@
         systemImageTypes = ["google_apis"];
         abiVersions = ["x86_64"];
         includeNDK = true;
-        ndkVersions = ["28.2.13676358"]; # matches Flutter 3.41 flutter.ndkVersion
+        ndkVersions = ["28.2.13676358"]; # matches Flutter 3.50 flutter.ndkVersion
         cmakeVersions = ["3.22.1"]; # required by plugin native (externalNativeBuild) tasks
       };
     in {

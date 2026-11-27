@@ -20,6 +20,8 @@ in
     };
 
     nativeBuildInputs = [pkgs.pkg-config];
+    # libsqlite3-sys links the system SQLite (`-lsqlite3`).
+    buildInputs = [pkgs.sqlite];
     PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
     SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi}";
 
